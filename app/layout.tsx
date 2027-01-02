@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: `${STORE_INFO.name} — 3 Dress Sets for ₹1,000`,
     description:
       "Single Dress Set ₹600 (40% OFF) | Pick Any 3 for ₹1,000 (Save ₹800) | Prepaid UPI Orders Only.",
-    images: [asset("/images/kurtis/crimson-sequin-front.jpg")],
+    images: [asset("/images/kurtis/crimson-sequin-set-1.jpg")],
   },
   icons: { icon: asset("/favicon.svg") },
 };

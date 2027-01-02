@@ -228,6 +228,9 @@ export function ComboBuilder({
             />
             <div
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
                 fontSize: 10.5,
                 fontWeight: 700,
                 whiteSpace: "nowrap",
@@ -235,7 +238,25 @@ export function ComboBuilder({
                 textOverflow: "ellipsis",
               }}
             >
-              {prod.name}
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: prod.colorHex,
+                  border: "1px solid rgba(0, 0, 0, 0.2)",
+                  flexShrink: 0,
+                }}
+              />
+              <span
+                style={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {prod.color}
+              </span>
             </div>
             <div style={{ fontSize: 10, fontWeight: 800, color: "var(--primary)" }}>
               + Add ({activeSize})

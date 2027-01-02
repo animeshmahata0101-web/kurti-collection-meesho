@@ -56,8 +56,37 @@ export function ProductCard({
       <div className="card-content">
         <h3 className="card-title">{product.name}</h3>
 
-        <div style={{ fontSize: 11, color: "var(--muted)" }}>
-          {product.fabric} · {product.shortDesc}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 5,
+            fontSize: 11,
+            color: "var(--muted)",
+            minWidth: 0,
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              background: product.colorHex,
+              border: "1px solid rgba(0, 0, 0, 0.22)",
+              flexShrink: 0,
+            }}
+          />
+          <span
+            style={{
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
+            <strong style={{ color: "var(--ink)" }}>{product.color}</strong> ·{" "}
+            {product.fabric}
+          </span>
         </div>
 
         <div className="card-price-row">

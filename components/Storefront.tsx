@@ -94,7 +94,7 @@ export function Storefront() {
       if (activeCategory === "limited" && !p.isLimited) return false;
 
       if (q) {
-        const hay = `${p.name} ${p.shortDesc} ${p.fabric} ${p.stockBadge}`.toLowerCase();
+        const hay = `${p.name} ${p.color} ${p.shortDesc} ${p.fabric} ${p.stockBadge}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -168,12 +168,12 @@ export function Storefront() {
   const localPhone = formatLocalIndianPhone(WHATSAPP_NUMBER);
 
   const igGallery = [
-    "/images/kurtis/crimson-sequin-front.jpg",
-    "/images/kurtis/black-front.jpg",
-    "/images/kurtis/rani-pink-front.jpg",
-    "/images/kurtis/mustard-front.jpg",
-    "/images/kurtis/lavender-dupatta-front.jpg",
-    "/images/kurtis/wine-scallop-front.jpg",
+    "/images/kurtis/crimson-sequin-set-1.jpg",
+    "/images/kurtis/dupatta-sky-blue-set-1.jpg",
+    "/images/kurtis/studio-emerald-set-1.jpg",
+    "/images/kurtis/sunlit-mustard-set-1.jpg",
+    "/images/kurtis/lavender-mist-set.jpg",
+    "/images/kurtis/flatlay-tangerine-set.jpg",
   ];
 
   return (
@@ -340,9 +340,9 @@ export function Storefront() {
             }}
           >
             {[
-              { img: "/images/kurtis/crimson-sequin-front.jpg", tag: "₹600" },
-              { img: "/images/kurtis/rani-pink-front.jpg", tag: "₹600" },
-              { img: "/images/kurtis/mustard-front.jpg", tag: "₹600" },
+              { img: "/images/kurtis/crimson-sequin-set-1.jpg", tag: "₹600" },
+              { img: "/images/kurtis/rani-pink-anarkali.jpg", tag: "₹600" },
+              { img: "/images/kurtis/sunlit-mustard-set-1.jpg", tag: "₹600" },
             ].map((item, idx) => (
               <div
                 key={idx}
@@ -388,22 +388,36 @@ export function Storefront() {
         </div>
 
         {/* Category Chips */}
-        <div className="chips-bar" id="products" role="tablist" aria-label="Categories">
-          {CATEGORY_CHIPS.map((chip) => (
-            <button
-              key={chip.key}
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === chip.key}
-              className={`cat-chip ${activeCategory === chip.key ? "active" : ""}`}
-              onClick={() => {
-                setActiveCategory(chip.key);
-                setBottomTab(chip.key === "combo" ? "combos" : "home");
-              }}
-            >
-              {chip.label}
-            </button>
-          ))}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+            flexWrap: "wrap",
+            marginBottom: 4,
+          }}
+        >
+          <div className="chips-bar" id="products" role="tablist" aria-label="Categories">
+            {CATEGORY_CHIPS.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === chip.key}
+                className={`cat-chip ${activeCategory === chip.key ? "active" : ""}`}
+                onClick={() => {
+                  setActiveCategory(chip.key);
+                  setBottomTab(chip.key === "combo" ? "combos" : "home");
+                }}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--muted)", paddingBottom: 8 }}>
+            Showing {filteredProducts.length} designs
+          </span>
         </div>
 
         {/* Live Cart Combo Savings Banner (if cart has items) */}
